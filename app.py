@@ -10,7 +10,7 @@ st.set_page_config(
     initial_sidebar_state="expanded",
 )
 
-# --- Cached Data Loader (loads once, handles 317K+ rows smoothly) ---
+# Cached Data Loader (loads once, handles 317K+ rows smoothly)
 @st.cache_data(show_spinner="Loading Zippto dataset...")
 def load_data(path: str = "zippto_dashboard_data.parquet") -> pd.DataFrame:
     df = pd.read_parquet(path)
@@ -19,7 +19,7 @@ def load_data(path: str = "zippto_dashboard_data.parquet") -> pd.DataFrame:
 
 df = load_data()
 
-# --- Sidebar Filters ---
+# Sidebar Filters
 st.sidebar.header("Filters")
 
 cities = sorted(df["city"].dropna().unique().tolist())
@@ -59,7 +59,7 @@ if f.empty:
     st.warning("No orders match the current filter selection. Try widening your filters.")
     st.stop()
 
-# --- KPI Row ---
+# KPI Row
 total_orders = len(f)
 total_gmv = float(f["gmv"].sum())
 aov = total_gmv / total_orders if total_orders > 0 else 0.0
@@ -80,7 +80,7 @@ k6.metric("On-Time %", f"{on_time_pct:,.2f}%")
 
 st.divider()
 
-# --- Visuals Row 1: Weekly Trend + City Comparison ---
+# Visuals Row 1: Weekly Trend + City Comparison
 c1, c2 = st.columns(2)
 
 with c1:
@@ -111,7 +111,7 @@ with c2:
     fig_city.update_layout(height=360, legend_title_text="")
     st.plotly_chart(fig_city, use_container_width=True)
 
-# --- Visuals Row 2: Experiment & On-Time ---
+# Visuals Row 2: Experiment & On-Time 
 c3, c4 = st.columns(2)
 
 with c3:
@@ -144,7 +144,7 @@ with c4:
 
 st.divider()
 
-# --- Drill-Down Table ---
+# Drill-Down Table
 st.subheader("Drill-Down Explorer")
 drill_dim = st.selectbox(
     "Group drill-down table by:",
