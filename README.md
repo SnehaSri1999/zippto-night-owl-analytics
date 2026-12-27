@@ -59,5 +59,10 @@ streamlit run app.py
 ```
 
 *(On Windows, if `streamlit` is not on your `PATH`, run `python -m streamlit run app.py`.)*
+## Data & Reproducibility
 
+Raw source files are **not included** in this public repository to keep the repo lightweight and avoid redistributing case-study datasets.
+
+* **Live dashboard:** Runs directly from the pre-cleaned, lightweight export (`zippto_dashboard_data.parquet`) included at the repository root.
+* **To re-run `Zippto_night_owl.ipynb` locally:** Place the original raw files (`orders.csv`, `customers.csv`, `experiment_assignment.csv`, `stores.csv`, `riders.csv`, `cost_rider_by_hour.csv`, and `cost_sheet.json`) inside a `data/raw/` folder at the repository root, then run the notebook top to bottom.[cite: 2]
 ---
